@@ -1,7 +1,8 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { createUserDto } from '../dto/create-user.dto';
 import { UpdateUserDto } from '../dto/update-user.dto';
 import { UserService } from './user.service';
+import { RoleGuard } from '../guards/role.guard';
 
 interface User{
     id:number,
@@ -48,5 +49,11 @@ export class UserController {
     @Put(":id")
     updateUser(@Body() body: UpdateUserDto){
         return {data:UpdateUserDto, message:"User updated successfully"}
+    }
+
+    @Delete(":id")
+    @UseGuards(RoleGuard)
+    deleteUser(@Param('id') id:string):any{
+        return this.userService.deleteUser(Number(id));
     }
 }

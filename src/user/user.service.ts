@@ -50,4 +50,13 @@ export class UserService {
 
         return newUser;
     }
+
+    deleteUser(id:number){
+        this.loggerService.log("Deleting user");
+
+        const deleteUser:User[]=this.users.filter((user)=>user.id!==id);
+
+        this.users=deleteUser;
+        return this.users;
+    }
 }
