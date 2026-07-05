@@ -36,7 +36,7 @@ export class UserController {
     }
 
     @Get(':id')
-    GetUserById(@Param('id', ParseIntPipe) id:number):any{
+    GetUserById(@Param('id') id:number):any{
         return this.userService.findUserById(id);
     }
 
