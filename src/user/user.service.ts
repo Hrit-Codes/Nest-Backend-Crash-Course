@@ -44,7 +44,7 @@ export class UserService {
     createUser(dto:createUserDto){
         this.loggerService.log("Creating user");
 
-        const newUser:User ={id:this.users.length+1, email:"", ...dto};
+        const newUser:User ={id:this.users.length+1, email:"", name:""};
 
         this.users.push(newUser);
 
